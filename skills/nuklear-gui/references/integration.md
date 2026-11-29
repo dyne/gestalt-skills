@@ -72,6 +72,18 @@ repeat the failing cell. Moving a synthetic click onto an invisible target does
 not establish usable layout. Inspect focused controls and action reachability
 in screenshots, rather than treating event delivery as visual evidence.
 
+### Design feedback on a settings dialog
+
+A settings dialog is an **Operate** surface. The task is to change a setting
+and save it. When working with `$impeccable`, reuse its surface brief and the
+same native screenshots and SDL input checks. The examples also work standalone.
+
+| Request | Change and check |
+| --- | --- |
+| Make the dialog **quieter** | Reduce competing accents on secondary buttons. Tab through the actions in each supported theme and inspect the focused state. Save should be easy to find even when Cancel has focus. |
+| **Adapt** the action row | If the buttons overlap at minimum width and 150% font scale, stack them. At 2x density, compare the rendered buttons with their current hit bounds and activate each through SDL in turn. Check that each triggers its own action. |
+| **Harden** a failed save | Enter a new display name and exercise a save failure with a long error message. Keep the draft visible, scroll to Retry if needed, and verify that retrying saves the edited name. |
+
 ## 4. Combined visual matrix
 
 State concrete settings and enumerate the Cartesian product for the supported

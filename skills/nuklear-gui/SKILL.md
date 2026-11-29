@@ -12,7 +12,9 @@ description: "Build, debug, review, and package Nuklear C/C++ graphical interfac
 2. Establish the shared `NK_*` configuration, single implementation ownership,
    window/logical/framebuffer transforms, actual control bounds and consistent
    application state before changing behavior. Follow the reference's coordinate
-   and layout checks for pointer, focus and synthetic-event failures.
+   and layout checks for pointer, focus and synthetic-event failures. To make a
+   dialog quieter, adapt its layout, or harden a save flow, see
+   [Design feedback on a settings dialog](references/integration.md#design-feedback-on-a-settings-dialog).
 3. Implement with SDL events/Nuklear rendering on the main thread, isolated
    worker jobs and dedicated bounded secret buffers. Apply the reference's
    cancellation, generation, queue and erasure rules where those features exist.

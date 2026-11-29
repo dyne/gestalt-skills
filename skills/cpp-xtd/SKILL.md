@@ -21,6 +21,7 @@ description: "Build or maintain modern C++ projects that use Gammasoft xtd. Use 
 | Choose a revision, consume the SDK, scaffold with xtdc, generate resources or settings | [Build and version compatibility](references/build.md) |
 | Text and Unicode, collections, LINQ and ranges, files, console, diagnostics, threading, sockets | [Core library](references/core.md) |
 | Desktop controls, ownership, events, layout, dialogs, UI dispatch, graphics and themes | [Forms and drawing](references/desktop.md) |
+| Adapt a desktop form, clarify an action, or polish a dialog | [Design feedback on a native form](references/desktop.md#design-feedback-on-a-native-form) |
 | Fixtures, checks, filters, runner exit status and CTest | [tunit](references/tunit.md) |
 
 The recipes use the [reviewed 1.0 development revision](https://github.com/gammasoft71/xtd/tree/3ea373359f7a92885d8abd88d397fc23fa1cad7e). For a project pinned to the [0.1.2 beta](https://github.com/gammasoft71/xtd/tree/v0.1.2-beta), use that tag's headers and examples.

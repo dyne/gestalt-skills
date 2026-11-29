@@ -42,6 +42,18 @@ Set properties through member functions, e.g. `text()` to read and `text(value)`
 
 **Appearance.** Start with system colors/fonts and built-in controls. The sample `user_controls/button_with_style_sheet` applies `style_sheet(...)` to one control. Check supported selectors, states and properties in `docs/style_sheets_reference.md` before using web CSS syntax. Test focus, disabled state, light/dark appearance and resizing when styling affects them. `themes/application_enable_dark_mode` sets application appearance before starting the loop.
 
+## Design feedback on a native form
+
+Consider an **Operate** surface where someone chooses a project file. Use the
+form's existing labels and platform conventions. If `$impeccable` is in use,
+carry its design direction into the same native form check.
+
+| Request | Change and check |
+| --- | --- |
+| **Adapt** the layout | Let the path field take the available width and size the chooser button to its label using a layout panel supported by the target backend. Resize the form with the field focused. Check that the path survives and the button remains reachable by keyboard. |
+| **Clarify** the action | If “Select” opens a file chooser, label it “Choose file…” and open the dialog with the form as its owner. Cancel should preserve the current path. Confirming a different file should update the field. |
+| **Polish** the dialog | Align the field and button using panel spacing and the system font. Inspect the longest supported translation in the project's light and dark appearances, where available. Check label clipping and the native focus indicator. |
+
 ## Paint a view or produce an image
 
 For an on-screen control, update model state, call `invalidate()`, then reconstruct the affected region in the paint event using `e.graphics()` and `e.clip_rectangle()`. Keep the event's graphics object within the callback. `events/form_paint` and `user_controls/graph_control` show form- and control-level painting.
