@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "dyne/gestalt-skills",
   "source": "https://github.com/dyne/gestalt-skills",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "skills": [
     {
       "name": "c-cpp",
@@ -622,11 +622,15 @@
         },
         {
           "path": "skills/vite/SKILL.md",
-          "sha256": "73840a21db33241d19520fb0db7836421ad664423cae7810ee0a50b2789577f3"
+          "sha256": "73b50144c26818fe56665df259e65f5d71fd5a601089bc50871e78c0b1fc8b1a"
         },
         {
           "path": "skills/vite/references/frontpages.md",
           "sha256": "53f05860f50baa0130226036f0196a631b9f62748daefa2a7fb01ea4b10891e0"
+        },
+        {
+          "path": "skills/vite/references/surfaces.md",
+          "sha256": "0a1a1474ea8bf98c536cf1073c2efb1b032b73be2e6506e740e07155c392482c"
         },
         {
           "path": "skills/vite/references/vite-advanced.md",

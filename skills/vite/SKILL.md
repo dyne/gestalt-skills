@@ -1,6 +1,6 @@
 ---
 name: vite
-description: "Build, configure, debug, and optimize Vite projects: dev/HMR, assets, environment variables, plugins, production builds, libraries, SSR, and version migrations. Also use for VitePress sites when present or requested, including Markdown, themes, and custom Vite/Vue front pages alongside documentation. VitePress is optional."
+description: "Build, configure, debug, and optimize Vite projects, including dev/HMR, assets, environment variables, plugins, production builds, libraries, SSR, and migrations. Use for route performance and asset delivery in Vite apps, and for Markdown, themes, and custom Vue front pages in existing or requested VitePress sites."
 ---
 
 # Vite
@@ -20,6 +20,7 @@ description: "Build, configure, debug, and optimize Vite projects: dev/HMR, asse
    | --- | --- |
    | Config, env/modes, assets, imports, dev/build differences | [Vite core](references/vite-core.md) |
    | Plugins/HMR, library builds, SSR, Environment API, migrations | [Advanced Vite](references/vite-advanced.md) |
+   | Design feedback on a Vite-powered surface, alone or alongside `$impeccable` | [Apply design feedback to a route](references/surfaces.md) |
    | Existing or explicitly chosen VitePress site | [Optional VitePress](references/vitepress.md) |
    | Custom VitePress front page or separate Vite landing page with docs | [Front pages](references/frontpages.md) |
 
