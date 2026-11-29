@@ -82,7 +82,7 @@
       "files": [
         {
           "path": "skills/cpp-xtd/SKILL.md",
-          "sha256": "410e90769df09d9f1789d2ef8fbd177e93f92ba975c7a4664972a027da691cfb"
+          "sha256": "935ace5a18673fb3ccdaa0421a24ed835944e4f7aa81bd0f3d87dc62138887df"
         },
         {
           "path": "skills/cpp-xtd/references/build.md",
@@ -94,7 +94,7 @@
         },
         {
           "path": "skills/cpp-xtd/references/desktop.md",
-          "sha256": "ebd1139bfda6a1494817f1ec516e9ef40a427adce5fab718e53b07f1d7322d9a"
+          "sha256": "d3a25f7a1c52fa0c11134b1f77d552d05de1699f684138276b679644e92ed46f"
         },
         {
           "path": "skills/cpp-xtd/references/tunit.md",
@@ -544,11 +544,11 @@
       "files": [
         {
           "path": "skills/nuklear-gui/SKILL.md",
-          "sha256": "622bb13cb36b633ed7862e0e9454805b0d918af4516d61fead41f4c5466484d2"
+          "sha256": "b2cf1a6ea25bab2da0e9c227f6bcaca6c92e5c5595f338aa9ea2a2cd1f896a36"
         },
         {
           "path": "skills/nuklear-gui/references/integration.md",
-          "sha256": "260573a40734cb71d1d8318574feaf2c870ee520bd96bb67313627cd1f29f9ab"
+          "sha256": "9b03680638ea7516ed1f8532012bf1fff4b0e7677a5ff276b530e9c82a4ecd15"
         }
       ]
     },
