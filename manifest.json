@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "dyne/gestalt-skills",
   "source": "https://github.com/dyne/gestalt-skills",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "skills": [
     {
       "name": "c-cpp",
@@ -39,70 +39,6 @@
         {
           "path": "skills/c-cpp/references/meson.md",
           "sha256": "8320bd08600bc02dfbe3023728979801ce055a43fc8163d99578ed21796af392"
-        }
-      ]
-    },
-    {
-      "name": "clay-tui",
-      "entry": "skills/clay-tui/SKILL.md",
-      "files": [
-        {
-          "path": "skills/clay-tui/SKILL.md",
-          "sha256": "7cef94554c405f42bcc97b245a1de6482bb37f7fe0df640fcd84aa3babedd411"
-        },
-        {
-          "path": "skills/clay-tui/examples/browser.c",
-          "sha256": "c36d5c662a7a914e75ba9db6ad4ec3f648f7c3d04c40f26f3472908cfca166c5"
-        },
-        {
-          "path": "skills/clay-tui/examples/check_browser.py",
-          "sha256": "60fe7fd57e853962ebdcddc275e77b82a2e9095ad2bb181ba463391ca21eea7b"
-        },
-        {
-          "path": "skills/clay-tui/references/build.md",
-          "sha256": "64430d5e6dcb301ca460cdf83337b3ae6db591b3f228d79797c5f22d1623b6f1"
-        },
-        {
-          "path": "skills/clay-tui/references/design.md",
-          "sha256": "e2415c17745a7fb8b77e7442597f1ba9273d272c34fca2f7d6139dbde3665ba9"
-        },
-        {
-          "path": "skills/clay-tui/references/renderer.md",
-          "sha256": "832af3329fdeea8040815ae389d8a98459ea511886b13dc504f2ab984a273550"
-        },
-        {
-          "path": "skills/clay-tui/references/widgets.md",
-          "sha256": "4c2972f7ace969a055f3b224e902977597f38bf59fd5f0bc2c95881a08a23bde"
-        }
-      ]
-    },
-    {
-      "name": "cpp-xtd",
-      "entry": "skills/cpp-xtd/SKILL.md",
-      "files": [
-        {
-          "path": "skills/cpp-xtd/SKILL.md",
-          "sha256": "935ace5a18673fb3ccdaa0421a24ed835944e4f7aa81bd0f3d87dc62138887df"
-        },
-        {
-          "path": "skills/cpp-xtd/references/build.md",
-          "sha256": "992366931be6422f92f5d4ea93d88c237681a7b627ccce84c3298664297cfedd"
-        },
-        {
-          "path": "skills/cpp-xtd/references/core.md",
-          "sha256": "9576c44c7c965abc4694824f50cba11547341dd9c428e8d7cb6dfab6c3a8cc4d"
-        },
-        {
-          "path": "skills/cpp-xtd/references/desktop.md",
-          "sha256": "d3a25f7a1c52fa0c11134b1f77d552d05de1699f684138276b679644e92ed46f"
-        },
-        {
-          "path": "skills/cpp-xtd/references/tunit.md",
-          "sha256": "f2f16207738c6aaa1014614342089b80326655901cc0d5c369b9194520e1e940"
-        },
-        {
-          "path": "skills/cpp-xtd/scripts/lookup.py",
-          "sha256": "1f2ab268e897b5c192f0a17711ee7daf212099c68405f08b67a6599a9a846bfb"
         }
       ]
     },
@@ -579,36 +515,36 @@
       ]
     },
     {
-      "name": "twenty-crm",
-      "entry": "skills/twenty-crm/SKILL.md",
+      "name": "tui-clay",
+      "entry": "skills/tui-clay/SKILL.md",
       "files": [
         {
-          "path": "skills/twenty-crm/SKILL.md",
-          "sha256": "6c9c32f07bb6987824a3ed48d2007825e7e18b483e68e6dbf285fc299ae3b0d4"
+          "path": "skills/tui-clay/SKILL.md",
+          "sha256": "b41b0197d9cd7ba7fb597cd3b3ec5cff2c7d8c91e1cb5e43569bb192730bd0e2"
         },
         {
-          "path": "skills/twenty-crm/references/app-lifecycle.md",
-          "sha256": "85012a435de4adfc12782abe47f40ed7378a168d1a7cfb1358fa9d59b25b866a"
+          "path": "skills/tui-clay/examples/browser.c",
+          "sha256": "c36d5c662a7a914e75ba9db6ad4ec3f648f7c3d04c40f26f3472908cfca166c5"
         },
         {
-          "path": "skills/twenty-crm/references/apps.md",
-          "sha256": "311a4ebfbe0294f115c60193fe4c5650a3fe2f2a2e55a24a6e6c4025944318cd"
+          "path": "skills/tui-clay/examples/check_browser.py",
+          "sha256": "dac63c43e3f5aca76977e65ccd0d9f78e3c9ffecc47c5215fb4a1ba548b54d0f"
         },
         {
-          "path": "skills/twenty-crm/references/bare-metal.md",
-          "sha256": "0ff8f9207d80176b76217aaa70a697b1f814fe98cc8939cdf86f74c41641a426"
+          "path": "skills/tui-clay/references/build.md",
+          "sha256": "64430d5e6dcb301ca460cdf83337b3ae6db591b3f228d79797c5f22d1623b6f1"
         },
         {
-          "path": "skills/twenty-crm/references/core.md",
-          "sha256": "5752564f82558e3e097d12cb31c734ab1dcbdd7121439b8a8ba2db86dfb5aad2"
+          "path": "skills/tui-clay/references/design.md",
+          "sha256": "e2415c17745a7fb8b77e7442597f1ba9273d272c34fca2f7d6139dbde3665ba9"
         },
         {
-          "path": "skills/twenty-crm/references/integrations.md",
-          "sha256": "5cae9011a460c8a8a8f223ecb35ffcc230f0bd168e73b985299ba99c9a6f7e7c"
+          "path": "skills/tui-clay/references/renderer.md",
+          "sha256": "832af3329fdeea8040815ae389d8a98459ea511886b13dc504f2ab984a273550"
         },
         {
-          "path": "skills/twenty-crm/references/self-host.md",
-          "sha256": "610875d91cd35d4bb52ff4b85e343bd3294879f904e890da40b124d07239cd4b"
+          "path": "skills/tui-clay/references/widgets.md",
+          "sha256": "4c2972f7ace969a055f3b224e902977597f38bf59fd5f0bc2c95881a08a23bde"
         }
       ]
     },

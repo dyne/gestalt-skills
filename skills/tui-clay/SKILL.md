@@ -1,5 +1,5 @@
 ---
-name: clay-tui
+name: tui-clay
 description: "Design and build terminal UIs using Clay layout with libterm or termbox2. Use for split panes, responsive sidebars, keyboard and mouse navigation, multi-select lists, tree views, or porting Clay’s termbox2 renderer to libterm."
 ---
 

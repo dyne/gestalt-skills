@@ -9,13 +9,6 @@ The canonical tree is `skills/<name>/`. The collection contains:
 - `c-cpp`: C/C++ implementation, CMake/Meson/Make builds, GDB debugging,
   static analysis, sanitizers and LLVM tooling. A short shared workflow loads
   focused references only for the task at hand.
-- `clay-tui` designs terminal layouts with Clay and libterm. It includes a
-  runnable split-pane tree browser, selection and viewport patterns, a PTY
-  interaction check, and a tested port of Clay's termbox2 demo documented
-  against specific upstream revisions.
-- `cpp-xtd` covers modern C++ projects using Gammasoft xtd, from CMake and
-  xtd.core to desktop forms, drawing and tunit. Its local source lookup finds
-  headers, implementation status, examples and tests for the project's revision.
 - `golang`: Go implementation, design, errors/resources, concurrency, secure
   I/O, testing, performance and module/toolchain workflows. Adapted guidance
   retains its upstream MIT notice inside the skill.
@@ -31,8 +24,10 @@ The canonical tree is `skills/<name>/`. The collection contains:
 - `nuklear-gui`: Nuklear C/C++ graphical interfaces and SDL2 integration.
 - `svelte`: Svelte components and reactive modules, with focused guidance for
   reactivity, templates/DOM integration, SSR/async and documentation/validation.
-- `twenty-crm` covers Twenty SDK apps, workspace integrations, live previews,
-  isolated tests, core development, Docker Compose and bare-metal Linux hosting.
+- `tui-clay` designs terminal layouts with Clay and libterm. It includes a
+  runnable split-pane tree browser, selection and viewport patterns, a PTY
+  interaction check, and a tested port of Clay's termbox2 demo documented
+  against specific upstream revisions.
 - `vite`: Vite configuration, assets/env, plugins, builds, SSR and migrations,
   with optional VitePress guidance for content, themes and custom front pages
   sharing a VitePress build or deployed alongside a separate Vite app. Adapted
