@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -188,14 +189,59 @@ def check(root, *, expected_version=None):
     return data
 
 
+def next_version(version, messages):
+    """Apply the largest conventional change since the last stable release."""
+    major, minor, patch = map(int, version.split("."))
+    bump = 0
+    for message in messages:
+        change = re.match(r"^([a-z]+)(?:\([^)\n]+\))?(!)?:\s", message)
+        if re.search(r"^BREAKING[ -]CHANGE:", message, re.MULTILINE) or (change and change[2]):
+            return f"{major + 1}.0.0"
+        if change and change[1] in ("feat", "feature"):
+            bump = 2
+        elif change and change[1] in ("fix", "bugfix", "perf", "refactor", "test", "tests"):
+            bump = max(bump, 1)
+    if bump == 2:
+        return f"{major}.{minor + 1}.0"
+    return f"{major}.{minor}.{patch + 1}" if bump else version
+
+
+def release_plan(root, revision="HEAD", title=None):
+    """For a squash preview, pass the target commit and proposed PR title."""
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+    if git("rev-parse", "--is-shallow-repository") == "true":
+        raise ValueError("version planning requires full Git history and release tags")
+    base = git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}")
+    tags = git("tag", "--merged", base, "--sort=-version:refname").splitlines()
+    tag = next((t for t in tags if t.startswith("v") and VERSION.fullmatch(t[1:])), None)
+    if tag is None:
+        return check(root)["version"], True
+    messages = git("log", "-z", "--format=%B", f"{tag}..{base}").split("\0")
+    version = next_version(tag[1:], [*messages, title or ""])
+    return version, version != tag[1:]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("generate", "check"))
-    parser.add_argument("--version", help="version to generate or expected version to check")
+    versions = parser.add_mutually_exclusive_group()
+    versions.add_argument("--version", help="version to generate or expected version to check")
+    versions.add_argument("--next", action="store_true", help="derive the release version from Git")
+    parser.add_argument("--base", default="HEAD", help="target revision for a squash preview")
+    parser.add_argument("--title", help="proposed conventional commit title for a squash preview")
+    parser.add_argument("--github-output", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
+        if args.next:
+            args.version, publish = release_plan(ROOT, args.base, args.title)
+            if args.github_output:
+                with args.github_output.open("a") as output:
+                    print(f"tag=v{args.version}", file=output)
+                    print(f"should_release={str(publish).lower()}", file=output)
         if args.command == "generate":
-            require(args.version is not None, "generation requires --version")
+            require(args.version is not None, "generation requires --next or --version")
             data = build(ROOT, args.version)
             require(not (ROOT / "manifest.json").is_symlink(), "symlink manifest prohibited")
             (ROOT / "manifest.json").write_bytes(manifest_bytes(data))
@@ -204,7 +250,7 @@ def main():
         print(f"{args.command}: {len(data['skills'])} skills, "
               f"{sum(len(s['files']) for s in data['skills'])} files, version {data['version']}")
         return 0
-    except (ValueError, OSError, UnicodeError) as error:
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
         print(f"package: {error}", file=sys.stderr)
         return 1
 

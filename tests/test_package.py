@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -12,6 +13,38 @@ from unittest.mock import patch
 SPEC = importlib.util.spec_from_file_location("package", Path(__file__).resolve().parents[1] / "scripts/package.py")
 package = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(package)
+
+
+class ReleasePlan(unittest.TestCase):
+    def test_bump_precedence(self):
+        for messages, version in (
+            (["docs: update"], "0.20.0"),
+            (["fix(package): handle paths"], "0.20.1"),
+            (["feat: add", "test: exercise"], "0.21.0"),
+            (["feat: add", "refactor(cli)!: replace"], "1.0.0"),
+            (["fix: remove\n\nBREAKING CHANGE: format"], "1.0.0"),
+        ):
+            with self.subTest(messages=messages):
+                self.assertEqual(package.next_version("0.20.0", messages), version)
+
+    def test_squash_preview_matches_actual_release_and_repeat_is_idle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=t@example.org",
+                                "-c", "commit.gpgsign=false", *args], cwd=root, check=True)
+
+            git("init", "-q")
+            git("commit", "-q", "--allow-empty", "-m", "chore: base")
+            git("tag", "v0.20.0")
+            git("tag", "v9.0.0-rc.1")
+            title = "feat(skills): change collection"
+            preview = package.release_plan(root, "HEAD", title)
+            self.assertEqual(preview, ("0.21.0", True))
+            git("commit", "-q", "--allow-empty", "-m", title)
+            self.assertEqual(package.release_plan(root), preview)
+            git("tag", "v0.21.0")
+            self.assertEqual(package.release_plan(root), ("0.21.0", False))
 
 
 class PackageContract(unittest.TestCase):

@@ -25,72 +25,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Detect release baseline
-        id: baseline
-        run: |
-          set -Eeuo pipefail
-          latest_tag=$(git tag --list --sort=-version:refname |
-            grep -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' |
-            head -n 1 || true)
-          if [[ -n "$latest_tag" ]]; then
-            echo "has_tag=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_tag=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Calculate semantic version
-        if: steps.baseline.outputs.has_tag == 'true'
-        id: semver
-        uses: ietf-tools/semver-action@v1
-        with:
-          token: ${{ github.token }}
-          branch: main
-          tagFilter: '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
-          skipInvalidTags: true
-          noNewCommitBehavior: current
-          noVersionBumpBehavior: current
-
-      - name: Select release version
+      - name: Check release version and validate package
         id: release
-        env:
-          HAS_TAG: ${{ steps.baseline.outputs.has_tag }}
-          BUMP: ${{ steps.semver.outputs.bump }}
-          NEXT_TAG: ${{ steps.semver.outputs.next }}
-          NEXT_VERSION: ${{ steps.semver.outputs.nextStrict }}
         run: |
-          set -Eeuo pipefail
-          if [[ "$HAS_TAG" == false ]]; then
-            version=$(python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')
-            tag=v$version
-            should_release=true
-          else
-            version=$NEXT_VERSION
-            tag=$NEXT_TAG
-            case "$BUMP" in
-              major|minor|patch) should_release=true ;;
-              none) should_release=false ;;
-              *) echo "Unexpected semver bump: $BUMP" >&2; exit 1 ;;
-            esac
-          fi
-          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
-          [[ "$tag" == "v$version" ]]
-          {
-            printf 'version=%s\n' "$version"
-            printf 'tag=%s\n' "$tag"
-            printf 'should_release=%s\n' "$should_release"
-          } >> "$GITHUB_OUTPUT"
-
-      - name: Validate committed package
-        env:
-          RELEASE_VERSION: ${{ steps.release.outputs.version }}
-          SHOULD_RELEASE: ${{ steps.release.outputs.should_release }}
-        run: |
-          set -Eeuo pipefail
-          if [[ "$SHOULD_RELEASE" == true ]]; then
-            python3 scripts/package.py check --version "$RELEASE_VERSION"
-          else
-            python3 scripts/package.py check
-          fi
+          python3 scripts/package.py check --next --github-output "$GITHUB_OUTPUT"
           python3 -m unittest discover -s tests -v
 
       - name: Build standalone skill ZIPs
