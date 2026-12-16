@@ -131,11 +131,12 @@ executable modes, and fixes timestamps and file order for reproducible ZIPs.
 Archive tests verify delivered bytes, paths, checksums, licenses, and extraction
 of each skill independently of the collection.
 
-After editing skill files, update the release version intentionally and generate
-the deterministic manifest (same inputs produce identical bytes):
+After editing skill files, generate the manifest using full Git history and
+the planned conventional commit title. Use the same title for a squash merge.
+If the commit already exists, omit `--title`.
 
 ```sh
-python3 scripts/package.py generate --version VERSION
+python3 scripts/package.py generate --next --title "feat(skills): add a new skill"
 python3 scripts/package.py check
 ```
 
@@ -154,12 +155,12 @@ separate upstream license if imported material is introduced later.
 
 Push conventional commits to `main`, or dispatch the release workflow on `main`.
 With no semantic release tag yet, the first release uses the committed manifest
-version. Later releases use `ietf-tools/semver-action`: `feat` bumps the
-minor version; `fix`, `perf`, `refactor`, and `test` bump the patch version;
-`BREAKING CHANGE` bumps the major version. Commits without a version bump run
-validation without publishing a new release.
+version. The packager uses the highest conventional bump since the latest reachable
+stable tag. A `feat` or `feature` bumps minor. A `fix`, `bugfix`, `perf`,
+`refactor`, `test` or `tests` bumps patch. A breaking change footer or `!`
+bumps major. Other commits validate without publishing.
 
-Before merging a release-worthy change, regenerate and commit the manifest
-with the version selected by the bump. The workflow checks that this committed
-version matches the planned tag, runs the Python suite, and publishes the
-standalone ZIPs and `SHA256SUMS` from that same commit.
+PR checks preview the squash title on the target commit. Publication runs the
+same calculation against the merged history and verifies the committed manifest
+before building ZIPs. For a merge that keeps individual commits, also run
+`python3 scripts/package.py check --next` on the branch.
