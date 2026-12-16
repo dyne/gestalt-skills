@@ -66,7 +66,7 @@ def regular_tree(root):
     require(tree.is_dir() and not tree.is_symlink(), "skills must be a real directory")
     files = []
     total_bytes = 0
-    for path in sorted(tree.rglob("*")):
+    for path in tree.rglob("*"):
         require(not path.is_symlink(), f"symlink prohibited: {path.relative_to(root)}")
         require(path.is_dir() or path.is_file(), f"nonregular file: {path}")
         if path.is_file():
@@ -80,7 +80,8 @@ def regular_tree(root):
             require(total_bytes <= MAX_TOTAL_BYTES, "collection payload too large")
             require(len(files) < MAX_FILES, "collection has too many files")
             files.append(path)
-    return files
+    # Sort complete POSIX paths by UTF-16 code unit, as both JavaScript consumers do.
+    return sorted(files, key=lambda path: path.relative_to(root).as_posix().encode("utf-16-be"))
 
 
 def metadata(entry, name):
