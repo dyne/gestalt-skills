@@ -38,6 +38,17 @@ class PackageContract(unittest.TestCase):
         self.assertEqual(package.build(self.root, version), self.original)
         self.assertEqual(package.build(self.root, version), package.build(self.root, version))
 
+    def test_manifest_paths_use_javascript_string_order(self):
+        # Directory traversal order differs from sorting the complete path string.
+        base = self.root / "skills/nuklear-gui"
+        (base / "more").mkdir()
+        for name in ("more/file.txt", "more.txt", "\ue000", "\U00010000"):
+            (base / name).write_bytes(b"fixture")
+        data = package.build(self.root, self.original["version"])
+        skill = next(entry for entry in data["skills"] if entry["name"] == "nuklear-gui")
+        paths = [file["path"] for file in skill["files"]]
+        self.assertEqual(paths, sorted(paths, key=lambda value: value.encode("utf-16-be")))
+
     def test_release_check_requires_the_committed_manifest_version(self):
         version = self.original["version"]
         manifest = self.root / "manifest.json"
