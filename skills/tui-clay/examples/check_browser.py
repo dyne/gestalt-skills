@@ -9,7 +9,7 @@ import uuid
 
 
 def check(binary):
-    socket = "clay-tui-" + uuid.uuid4().hex
+    socket = "tui-clay-" + uuid.uuid4().hex
 
     def tmux(*args, required=True):
         return subprocess.run(["tmux", "-L", socket, "-f", "/dev/null", *args],
