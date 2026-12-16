@@ -91,6 +91,12 @@ Checksums do not protect against someone able to replace both files and receipts
 
 ## Package contract, version 1
 
+The manager and Mobile accept up to 256 skills and 4,096 files across the
+collection. The installer accepts up to 4 MiB per file and 64 MiB total for
+skill content. Relative paths can contain up to 1,024 UTF-16 code units.
+The manifest must fit Mobile's 2 MiB limit. The packager checks these limits
+before generating a release.
+
 `manifest.json` is UTF-8 JSON with these exact fields:
 
 | Field | Meaning |
