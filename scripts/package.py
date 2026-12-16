@@ -45,16 +45,40 @@ def relative_path(value):
     return path
 
 
+# Version 1 limits are shared with the manager and Mobile provenance verifier.
+MAX_SKILLS = 256
+MAX_FILES = 4096
+MAX_PATH_UNITS = 1024
+MAX_FILE_BYTES = 4 * 1024 * 1024
+MAX_TOTAL_BYTES = 64 * 1024 * 1024
+MAX_MANIFEST_BYTES = 2 * 1024 * 1024
+
+
+def manifest_bytes(data):
+    payload = (json.dumps(data, indent=2) + "\n").encode("utf-8")
+    require(len(payload) <= MAX_MANIFEST_BYTES, "manifest too large")
+    return payload
+
+
 def regular_tree(root):
     """Never follow symlinks, even when they point inside the package."""
     tree = root / "skills"
     require(tree.is_dir() and not tree.is_symlink(), "skills must be a real directory")
     files = []
+    total_bytes = 0
     for path in sorted(tree.rglob("*")):
         require(not path.is_symlink(), f"symlink prohibited: {path.relative_to(root)}")
         require(path.is_dir() or path.is_file(), f"nonregular file: {path}")
         if path.is_file():
-            relative_path(path.relative_to(root).as_posix())
+            relative = path.relative_to(root).as_posix()
+            relative_path(relative)
+            require(len(relative.encode('utf-16-le')) // 2 <= MAX_PATH_UNITS,
+                    f"collection path too long: {relative}")
+            size = path.stat().st_size
+            require(size <= MAX_FILE_BYTES, f"oversized file: {relative}")
+            total_bytes += size
+            require(total_bytes <= MAX_TOTAL_BYTES, "collection payload too large")
+            require(len(files) < MAX_FILES, "collection has too many files")
             files.append(path)
     return files
 
@@ -96,6 +120,7 @@ def build(root, version):
     files = regular_tree(root)
     children = sorted((root / "skills").iterdir())
     require(children, "empty collection")
+    require(len(children) <= MAX_SKILLS, "collection has too many skills")
     records = []
     for directory in children:
         name = directory.name
@@ -126,6 +151,7 @@ def build(root, version):
 def check(root, *, expected_version=None):
     manifest = root / "manifest.json"
     require(manifest.is_file() and not manifest.is_symlink(), "manifest must be a regular file")
+    require(manifest.stat().st_size <= MAX_MANIFEST_BYTES, "manifest too large")
     data = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     object_keys(data, ("schemaVersion", "repository", "source", "version", "skills"))
     require(type(data["schemaVersion"]) is int and data["schemaVersion"] == 1,
@@ -171,7 +197,7 @@ def main():
             require(args.version is not None, "generation requires --version")
             data = build(ROOT, args.version)
             require(not (ROOT / "manifest.json").is_symlink(), "symlink manifest prohibited")
-            (ROOT / "manifest.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+            (ROOT / "manifest.json").write_bytes(manifest_bytes(data))
         else:
             data = check(ROOT, expected_version=args.version)
         print(f"{args.command}: {len(data['skills'])} skills, "

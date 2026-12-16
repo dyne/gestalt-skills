@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location("package", Path(__file__).resolve().parents[1] / "scripts/package.py")
 package = importlib.util.module_from_spec(SPEC)
@@ -117,6 +118,24 @@ class PackageContract(unittest.TestCase):
                 data = copy.deepcopy(self.original)
                 data["skills"][0]["files"][0]["sha256"] = digest
                 self.reject(data)
+
+    def test_consumer_limits_apply_to_the_entire_distribution(self):
+        for limit, error in (("MAX_SKILLS", "too many skills"), ("MAX_FILES", "too many files"),
+                             ("MAX_PATH_UNITS", "path too long"), ("MAX_FILE_BYTES", "oversized file"),
+                             ("MAX_TOTAL_BYTES", "payload too large")):
+            with self.subTest(limit=limit), patch.object(package, limit, 1):
+                with self.assertRaisesRegex(ValueError, error):
+                    package.build(self.root, self.original["version"])
+
+    def test_manifest_size_checked_on_generation_and_read(self):
+        actual = package.manifest_bytes(self.original)
+        with patch.object(package, "MAX_MANIFEST_BYTES", len(actual)):
+            self.assertEqual(package.manifest_bytes(self.original), actual)
+        with patch.object(package, "MAX_MANIFEST_BYTES", 1):
+            with self.assertRaisesRegex(ValueError, "manifest too large"):
+                package.manifest_bytes(self.original)
+            with self.assertRaisesRegex(ValueError, "manifest too large"):
+                package.check(self.root)
 
     def test_file_symlink_inside_and_outside(self):
         linked = self.root / "skills/nuklear-gui/linked.md"
